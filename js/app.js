@@ -4,11 +4,9 @@ let dictionary = null;
 let solver = null;
 let atomByGlyph = new Map();
 let sequence = [];
-let activeCategory = "All";
 
 const sequenceBar = document.getElementById("sequence-bar");
 const resultsContainer = document.getElementById("results-container");
-const categoryTabs = document.getElementById("category-tabs");
 const glyphGrid = document.getElementById("glyph-grid");
 const btnBackspace = document.getElementById("btn-backspace");
 const btnClear = document.getElementById("btn-clear");
@@ -26,7 +24,6 @@ async function init() {
       }
     }
 
-    renderCategories();
     renderGlyphGrid();
     renderSequence();
   } catch (err) {
@@ -34,36 +31,11 @@ async function init() {
   }
 }
 
-function getCategories() {
-  const types = new Set(dictionary.atoms.map((a) => a.type || "Other"));
-  return ["All", ...Array.from(types)];
-}
-
-function renderCategories() {
-  const cats = getCategories();
-  categoryTabs.innerHTML = "";
-  for (const cat of cats) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `cat-tab${cat === activeCategory ? " active" : ""}`;
-    btn.textContent = cat;
-    btn.addEventListener("click", () => {
-      activeCategory = cat;
-      renderCategories();
-      renderGlyphGrid();
-    });
-    categoryTabs.appendChild(btn);
-  }
-}
-
 function renderGlyphGrid() {
   glyphGrid.innerHTML = "";
-  const filtered =
-    activeCategory === "All"
-      ? dictionary.atoms
-      : dictionary.atoms.filter((a) => (a.type || "Other") === activeCategory);
+  const sortedAtoms = [...dictionary.atoms].sort((a, b) => (b.frequency || 0) - (a.frequency || 0));
 
-  for (const atom of filtered) {
+  for (const atom of sortedAtoms) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "glyph-btn";

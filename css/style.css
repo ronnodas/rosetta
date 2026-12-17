@@ -114,7 +114,7 @@ body {
   flex-shrink: 0;
 }
 
-.seq-chip > span:first-child {
+.seq-chip>span:first-child {
   font-family: 'Ancient', monospace;
   line-height: 1;
 }

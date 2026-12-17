@@ -126,8 +126,8 @@ function renderResults() {
       parse.partialCount === 0
         ? "Exact match"
         : parse.partialCount === 1
-        ? "1 partial word"
-        : "2 partial words";
+          ? "1 partial word"
+          : "2 partial words";
 
     const header = document.createElement("div");
     header.className = "parse-header";

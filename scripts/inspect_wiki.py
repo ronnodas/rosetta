@@ -1,13 +1,11 @@
-import requests
 from bs4 import BeautifulSoup
 
-url = "https://heavensvault.gamerescape.com/wiki/Language/spoilers"
-r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"})
-print("Status:", r.status_code, "Length:", len(r.text))
-soup = BeautifulSoup(r.text, "html.parser")
+with open("data/spoilers.html", encoding="utf-8") as f:
+    soup = BeautifulSoup(f.read(), "html.parser")
+
 tables = soup.find_all("table")
 print("Tables:", len(tables))
-for i, t in enumerate(tables[:5]):
+for i, t in enumerate(tables[:10]):
     rows = t.find_all("tr")
     print(f"Table {i}: {len(rows)} rows, classes={t.get('class')}")
     if rows:

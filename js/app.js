@@ -1,8 +1,10 @@
 import { GlyphSolver } from "./solver.js";
 
+const STORAGE_KEY = "rosetta_glyph_usage";
 let dictionary = null;
 let solver = null;
 let atomByGlyph = new Map();
+let usageCounts = loadUsageCounts();
 let sequence = [];
 
 const sequenceBar = document.getElementById("sequence-bar");
@@ -31,9 +33,29 @@ async function init() {
   }
 }
 
+function loadUsageCounts() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveUsageCounts() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(usageCounts));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 function renderGlyphGrid() {
   glyphGrid.innerHTML = "";
-  const sortedAtoms = [...dictionary.atoms].sort((a, b) => (b.frequency || 0) - (a.frequency || 0));
+  const sortedAtoms = [...dictionary.atoms].sort((a, b) => {
+    const uDiff = (usageCounts[b.glyph] || 0) - (usageCounts[a.glyph] || 0);
+    if (uDiff !== 0) return uDiff;
+    return (b.frequency || 0) - (a.frequency || 0);
+  });
 
   for (const atom of sortedAtoms) {
     const btn = document.createElement("button");
@@ -46,6 +68,8 @@ function renderGlyphGrid() {
     `;
     btn.addEventListener("click", () => {
       sequence.push(atom.glyph);
+      usageCounts[atom.glyph] = (usageCounts[atom.glyph] || 0) + 1;
+      saveUsageCounts();
       onSequenceChanged();
     });
     glyphGrid.appendChild(btn);
@@ -162,6 +186,7 @@ btnClear.addEventListener("click", () => {
   if (sequence.length > 0) {
     sequence = [];
     onSequenceChanged();
+    renderGlyphGrid();
   }
 });
 

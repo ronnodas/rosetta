@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rosetta — Heaven's Vault Translator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Rosetta</h1>
+    <span class="subtitle">Heaven's Vault Glyph Translator</span>
+  </header>
+
+  <main class="app-main">
+    <!-- Top: Current Glyph Sequence -->
+    <section class="sequence-section" aria-label="Glyph sequence">
+      <div id="sequence-bar" class="sequence-bar" role="list">
+        <span class="placeholder">Tap glyphs below to build a string…</span>
+      </div>
+      <div class="sequence-actions">
+        <button id="btn-backspace" class="action-btn" type="button" aria-label="Backspace">⌫ Back</button>
+        <button id="btn-clear" class="action-btn danger" type="button" aria-label="Clear all">Clear</button>
+      </div>
+    </section>
+
+    <!-- Middle: Translation Results -->
+    <section class="results-section" aria-label="Translation results">
+      <div id="results-container" class="results-container">
+        <p class="empty-state">Enter a glyph sequence to see word segmentations and translations.</p>
+      </div>
+    </section>
+
+    <!-- Bottom: Visual Glyph Picker -->
+    <section class="picker-section" aria-label="Glyph picker">
+      <div id="category-tabs" class="category-tabs" role="tablist"></div>
+      <div id="glyph-grid" class="glyph-grid" role="grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

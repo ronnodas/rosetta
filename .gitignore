@@ -3,3 +3,5 @@ __pycache__/
 data/spoilers.html
 data/spoilers_files/
 data/spoilers.html:Zone.Identifier
+assets/fonts/
+data/dictionary.json

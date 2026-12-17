@@ -22,7 +22,7 @@
 ## 4. Phase 3: Mobile-First UI (`index.html`, `css/style.css`, `js/app.js`)
 - **Glyph Sequence Bar (Top):** Horizontal scrollable strip of tapped glyphs with Backspace, Clear, and tap-to-remove.
 - **Results Panel (Middle):** Live-updating word breakdown with translations, subword logic, and partial-word completion candidates.
-- **Visual Glyph Picker (Bottom):** Touch-friendly grid (44×44px+ tap targets) of atomic glyphs grouped by category tabs (`All`, `Part of speech`, `Connector`, `Root`, etc.).
+- **Visual Glyph Picker (Bottom):** Touch-friendly grid (44×44px+ tap targets) of atomic glyphs rendered with the `Ancient` webfont (`assets/fonts/ancientrunes.woff2`), grouped by category tabs (`All`, `Part of speech`, `Connector`, `Root`, etc.).
 - **Extensibility:** Input layer emits a string of glyph IDs to the solver, making it easy to add text-code input or camera/image matching later.
 
 ## 5. Phase 4: Local Hosting & Verification

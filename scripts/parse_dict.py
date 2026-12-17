@@ -53,6 +53,17 @@ for row in tables[2].find_all("tr")[1:]:
             "source": cells[4] if len(cells) > 4 else "",
         })
 
+# Count atomic glyph frequencies across all dictionary words
+freq = {}
+for entry in words:
+    for ch in entry["word"]:
+        freq[ch] = freq.get(ch, 0) + 1
+
+for atom in atoms:
+    atom["frequency"] = freq.get(atom["glyph"], 0)
+
+atoms.sort(key=lambda a: a["frequency"], reverse=True)
+
 data = {
     "atoms": atoms,
     "words": words,

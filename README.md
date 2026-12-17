@@ -16,11 +16,13 @@ A locally hosted, mobile-first web app for translating unbroken strings of *Heav
 
 Open `http://<your-host-ip>:8000` in your phone's browser on the same local network.
 
-## Regenerating the Dictionary
+## Setup (Font & Dictionary)
 
-If you update `data/spoilers.html` (saved from the [Gamer Escape wiki](https://heavensvault.gamerescape.com/wiki/Language/spoilers)):
+Because the font and wiki dictionary are third-party assets, they are not included in this repository. Before running the app:
 
-```bash
-source .venv/bin/activate
-python scripts/parse_dict.py
-```
+1. **Font:** Download [`ancientrunes.woff2`](https://heavensvault.gamerescape.com/fonts/ancientrunes.woff2) and save it to `assets/fonts/ancientrunes.woff2`.
+2. **Dictionary:** Open [`Language/spoilers`](https://heavensvault.gamerescape.com/wiki/Language/spoilers) in your browser, save the page as `data/spoilers.html`, and generate `data/dictionary.json`:
+   ```bash
+   source .venv/bin/activate
+   python scripts/parse_dict.py
+   ```
